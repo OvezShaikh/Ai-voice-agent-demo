@@ -3,32 +3,227 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#071b2d"><title>Solar AI | Voice Agent Demo</title>
 <style>
-:root{--bg:#071b2d;--panel:#102a40;--panel2:#15364f;--line:#25465e;--text:#f2f7fb;--muted:#a9bdcc;--cyan:#50d6c5;--lime:#b5ed79}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#123b52 0,transparent 32%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);min-height:100vh}.wrap{max-width:1120px;margin:auto;padding:28px 22px 44px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}.brand{display:flex;gap:12px;align-items:center;font-weight:750;letter-spacing:.2px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--lime));display:grid;place-items:center;color:#082237;font-size:22px}.pill{border:1px solid #31536a;border-radius:999px;padding:8px 12px;color:#b9d2df;font-size:12px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}.card{background:linear-gradient(145deg,rgba(18,48,70,.96),rgba(12,34,52,.96));border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 18px 50px #0002}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-1.8px;margin:13px 0}.sub{color:var(--muted);line-height:1.7;max-width:600px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chip{background:#173b53;border:1px solid #28536a;color:#d2e5ed;padding:8px 11px;border-radius:999px;font-size:12px}.agent{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;min-height:390px}.orb{width:142px;height:142px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#b7fff0,#42c9c0 45%,#187a91 75%);box-shadow:0 0 0 14px #50d6c51a,0 0 70px #50d6c533;color:#062439;font-size:48px;margin-bottom:24px}.orb.listening{animation:pulse 1.1s infinite}.orb.speaking{animation:pulse .65s infinite}@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 0 25px #50d6c510,0 0 85px #50d6c566}}.status{color:var(--cyan);font-weight:700;margin:0 0 8px}.hint{font-size:13px;color:var(--muted);max-width:280px;line-height:1.5}.mic{margin-top:22px;border:0;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--lime));color:#062439;padding:15px 25px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px #50d6c52a}.mic:disabled{opacity:.55;cursor:not-allowed}.secondary{margin-top:10px;background:transparent;border:1px solid #3b6078;color:#d9e8ef;border-radius:999px;padding:10px 18px;cursor:pointer}.lower{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}.section-title{font-size:17px;margin:0 0 15px}.chat{height:250px;overflow:auto;display:flex;flex-direction:column;gap:11px;padding-right:4px}.bubble{max-width:88%;padding:12px 14px;border-radius:15px;line-height:1.5;font-size:13px}.bot{align-self:flex-start;background:#1a4058;color:#eaf6fa;border-bottom-left-radius:4px}.user{align-self:flex-end;background:#d3f6d0;color:#0b2c34;border-bottom-right-radius:4px}.inputrow{display:flex;gap:8px;margin-top:14px}.inputrow input{min-width:0;flex:1;background:#091f31;border:1px solid #31536a;border-radius:12px;padding:13px;color:white;outline:none}.send{background:#50d6c5;color:#062439;border:0;border-radius:12px;padding:0 17px;font-weight:800;cursor:pointer}.features{display:grid;grid-template-columns:1fr 1fr;gap:10px}.feature{padding:13px;background:#0b2336;border:1px solid #23465d;border-radius:14px}.feature b{display:block;font-size:13px;margin-bottom:5px}.feature span{font-size:12px;color:var(--muted);line-height:1.5}.note{margin-top:20px;padding:12px 15px;border:1px solid #5c5a35;background:#34321c66;border-radius:13px;color:#e8dfb1;font-size:12px;line-height:1.6}.foot{text-align:center;color:#718b9d;font-size:11px;margin-top:26px}@media(max-width:780px){.hero,.lower{grid-template-columns:1fr}.top{margin-bottom:20px}.card{padding:21px}.agent{min-height:330px}.pill{display:none}}
+:root{--bg:#071b2d;--line:#25465e;--text:#f2f7fb;--muted:#a9bdcc;--cyan:#50d6c5;--lime:#b5ed79}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#123b52 0,transparent 32%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,"Noto Sans Devanagari",sans-serif;color:var(--text);min-height:100vh}.wrap{max-width:1120px;margin:auto;padding:28px 22px 44px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:12px}.brand{display:flex;gap:12px;align-items:center;font-weight:750}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--lime));display:grid;place-items:center;color:#082237;font-size:22px}.tools{display:flex;gap:8px;align-items:center}.pill{border:1px solid #31536a;border-radius:999px;padding:8px 12px;color:#b9d2df;font-size:12px;background:transparent;cursor:pointer}.pill.on{background:var(--cyan);color:#062439;border-color:var(--cyan);font-weight:800}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}.card{background:linear-gradient(145deg,rgba(18,48,70,.96),rgba(12,34,52,.96));border:1px solid var(--line);border-radius:24px;padding:26px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.h1{font-size:clamp(30px,5vw,50px);line-height:1.07;letter-spacing:-1.6px;margin:13px 0}.sub{color:var(--muted);line-height:1.7;max-width:600px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chip{background:#173b53;border:1px solid #28536a;color:#d2e5ed;padding:8px 11px;border-radius:999px;font-size:12px}.note{margin-top:20px;padding:12px 15px;border:1px solid #5c5a35;background:#34321c66;border-radius:13px;color:#e8dfb1;font-size:12px;line-height:1.6}.keybox{margin-top:14px;display:flex;gap:8px}.keybox input{flex:1;min-width:0;background:#091f31;border:1px solid #31536a;border-radius:12px;padding:11px;color:#fff;font-size:12px}.keybox button{background:#173b53;color:#fff;border:1px solid #3b6078;border-radius:12px;padding:0 14px;cursor:pointer}.agent{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;min-height:390px}.orb{width:142px;height:142px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#b7fff0,#42c9c0 45%,#187a91 75%);box-shadow:0 0 0 14px #50d6c51a,0 0 70px #50d6c533;color:#062439;font-size:48px;margin-bottom:24px}.orb.listening{animation:pulse 1.1s infinite}.orb.speaking{animation:pulse .65s infinite}.orb.thinking{animation:pulse 1.8s infinite;opacity:.8}@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 0 25px #50d6c510,0 0 85px #50d6c566}}@media(prefers-reduced-motion:reduce){.orb{animation:none!important}}.status{color:var(--cyan);font-weight:700;margin:0 0 8px}.hint{font-size:13px;color:var(--muted);max-width:290px;line-height:1.5}.mic{margin-top:22px;border:0;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--lime));color:#062439;padding:15px 25px;font-size:15px;font-weight:800;cursor:pointer}.mic:disabled{opacity:.55;cursor:not-allowed}.secondary{margin-top:10px;background:transparent;border:1px solid #3b6078;color:#d9e8ef;border-radius:999px;padding:10px 18px;cursor:pointer}.lower{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}.section-title{font-size:17px;margin:0 0 15px}.chat{height:290px;overflow:auto;display:flex;flex-direction:column;gap:11px;padding-right:4px}.bubble{max-width:88%;padding:12px 14px;border-radius:15px;line-height:1.5;font-size:13px;white-space:pre-wrap}.bot{align-self:flex-start;background:#1a4058;color:#eaf6fa;border-bottom-left-radius:4px}.user{align-self:flex-end;background:#d3f6d0;color:#0b2c34;border-bottom-right-radius:4px}.inputrow{display:flex;gap:8px;margin-top:14px}.inputrow input{min-width:0;flex:1;background:#091f31;border:1px solid #31536a;border-radius:12px;padding:13px;color:#fff;outline:none}.send{background:#50d6c5;color:#062439;border:0;border-radius:12px;padding:0 17px;font-weight:800;cursor:pointer}.leads{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lead{padding:11px 13px;background:#0b2336;border:1px solid #23465d;border-radius:14px;min-width:0}.lead small{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}.lead b{font-size:13px;word-break:break-word}.lead b.empty{color:#5d7a8c;font-weight:500}.lead.done{border-color:var(--cyan)}.actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.actions button{border:1px solid #3b6078;background:transparent;color:#d9e8ef;border-radius:999px;padding:10px 16px;cursor:pointer;font-size:12px}.actions .dl{background:var(--cyan);color:#062439;border-color:var(--cyan);font-weight:800}button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-offset:2px}.foot{text-align:center;color:#718b9d;font-size:11px;margin-top:26px}@media(max-width:780px){.hero,.lower{grid-template-columns:1fr}.card{padding:21px}.agent{min-height:330px}}
 </style></head>
 <body><main class="wrap">
-<header class="top"><div class="brand"><div class="logo">☀</div><div>SolarAI <span style="color:var(--muted);font-weight:500">/ Sales Assistant</span></div></div><div class="pill">LIVE INTERACTIVE DEMO · PROTOTYPE</div></header>
-<section class="hero"><div class="card"><div class="eyebrow">Conversational AI for solar sales</div><h1 class="h1">A more human way to turn leads into meetings.</h1><p class="sub">Talk to the demo agent. Ask about solar solutions, share your electricity bill range, or request a consultation. This prototype demonstrates the customer conversation experience.</p><div class="chips"><span class="chip">Natural voice interaction</span><span class="chip">Lead qualification</span><span class="chip">Product Q&A</span><span class="chip">Meeting intent capture</span></div><div class="note"><b>Demo environment:</b> This is a browser-based prototype using speech recognition and speech synthesis where supported. Responses use sample solar information; it is not yet connected to the client's CRM, live deals, or production calling provider.</div></div>
-<div class="card agent"><div class="orb" id="orb">✦</div><p class="status" id="status">Ready to talk</p><div class="hint" id="hint">Tap the button and speak naturally. You can also type a message below.</div><button class="mic" id="mic">🎙 Start speaking</button><button class="secondary" id="stop">End conversation</button></div></section>
-<section class="lower"><div class="card"><h2 class="section-title">Conversation</h2><div class="chat" id="chat"><div class="bubble bot">Hello! I'm the SolarAI assistant. I can help you understand solar options and arrange a consultation. What would you like to know?</div></div><form class="inputrow" id="form"><input id="message" placeholder="Type your message…" autocomplete="off"><button class="send">Send</button></form></div>
-<div class="card"><h2 class="section-title">What this agent can demonstrate</h2><div class="features"><div class="feature"><b>💬 Natural conversation</b><span>Voice and text interaction with conversational replies.</span></div><div class="feature"><b>☀ Product information</b><span>Answers from a sample solar FAQ and offer set.</span></div><div class="feature"><b>📋 Lead qualification</b><span>Collects location, bill range and property ownership.</span></div><div class="feature"><b>📅 Meeting request</b><span>Captures a request for a sales consultation.</span></div></div><p class="sub" style="font-size:12px;margin-top:18px">Try asking: “How much can solar save me?”, “What information do you need?”, or “I want to book a site visit.”</p></div></section>
-<div class="foot">Concept demonstration · Sample content only · Final integrations depend on CRM/API and voice-provider access</div></main>
+<header class="top"><div class="brand"><div class="logo">☀</div><div>SolarAI <span style="color:var(--muted);font-weight:500">/ Sales Assistant</span></div></div>
+<div class="tools"><button class="pill on" id="langEn">English</button><button class="pill" id="langHi">हिंदी</button></div></header>
+
+<section class="hero"><div class="card"><div class="eyebrow">Conversational AI for solar sales</div><h1 class="h1">A more human way to turn leads into meetings.</h1><p class="sub">Talk to the demo agent in English or Hindi. Ask about solar, share your electricity bill, or request a site visit. The agent answers with AI and collects your details as you chat.</p>
+<div class="chips"><span class="chip">Live AI replies</span><span class="chip">English + हिंदी</span><span class="chip">Lead capture</span><span class="chip">Site-visit requests</span></div>
+<div class="keybox" id="keybox"><input id="apikey" type="password" placeholder="Paste Gemini API key (saved in this browser only)" autocomplete="off"><button id="savekey">Save key</button></div>
+<div class="note"><b>Demo only:</b> the API key runs in the browser, so anyone inspecting the page can see it. Use a restricted free key and no real customer data. Move the key to a backend before production.</div></div>
+
+<div class="card agent"><div class="orb" id="orb">✦</div><p class="status" id="status">Ready to talk</p><div class="hint" id="hint">Tap the button and speak. The agent keeps listening after each reply until you end the conversation.</div><button class="mic" id="mic">🎙 Start speaking</button><button class="secondary" id="stop">End conversation</button></div></section>
+
+<section class="lower"><div class="card"><h2 class="section-title">Conversation</h2><div class="chat" id="chat" aria-live="polite"></div>
+<form class="inputrow" id="form"><input id="message" placeholder="Type your message…" autocomplete="off"><button class="send">Send</button></form></div>
+<div class="card"><h2 class="section-title">Captured lead</h2><div class="leads" id="leads"></div>
+<div class="actions"><button class="dl" id="download">Download lead (JSON)</button><button id="reset">New lead</button></div>
+<p class="sub" style="font-size:12px;margin-top:16px">Try: “How much can solar save me?”, “My bill is ₹4,500 a month”, or “मुझे साइट विज़िट बुक करनी है”.</p></div></section>
+<div class="foot">Concept demonstration · Powered by Gemini · Sample content only</div></main>
+
 <script>
-const $=id=>document.getElementById(id), chat=$('chat'), mic=$('mic'), statusEl=$('status'), hint=$('hint'), orb=$('orb');let recognition=null,listening=false;
-const state={name:'',location:'',bill:'',ownership:'',meeting:false};
-function add(text,who){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
-function speak(text){if(!('speechSynthesis'in window))return; speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=1.02;u.pitch=1.02;u.onstart=()=>{statusEl.textContent='Speaking…';orb.className='orb speaking'};u.onend=()=>{statusEl.textContent='Ready to talk';orb.className='orb'};speechSynthesis.speak(u)}
-function reply(raw){const t=raw.toLowerCase();let r='I can help with that. To guide you correctly, could you tell me your city or area and whether this is for your home or business?';
-if(/hello|hi\b|hey/.test(t))r='Hello! Thanks for your interest in solar. Are you exploring a solar solution for your home or your business?';
-else if(/save|saving|bill|electricity|cost|price|costs/.test(t))r='Solar savings depend on your monthly electricity use, roof suitability, location and system size. As a first step, may I know your approximate monthly electricity bill?';
-else if(/roof|own|ownership|property|house/.test(t))r='Roof suitability and property ownership help our team assess the right solution. Do you own the property, or are you authorized to make installation decisions?';
-else if(/deal|offer|discount|price|subsidy/.test(t))r='I can explain the available options, but exact pricing and current offers need to be confirmed against the latest approved business information. I can capture your details so a solar consultant can share an accurate proposal.';
-else if(/meeting|visit|appointment|consult|survey|book/.test(t)){state.meeting=true;r='Absolutely. I can register your request for a consultation or site visit. Which city or area is the property located in, and what day would suit you? A sales representative would confirm the available time.';}
-else if(/human|person|representative|agent|call me/.test(t))r='Certainly. I can flag this for a member of the sales team to contact you. What is the best phone number and a convenient time to reach you?';
-else if(/thank/.test(t))r='You're welcome! Would you like me to help arrange a consultation with a solar specialist?';
-const bill=raw.match(/(?:₹|rs\.?\s?|inr\s?)([\d,]+)/i);if(bill)state.bill=bill[1];
-add(r,'bot');speak(r);}
-function handle(text){const v=text.trim();if(!v)return;add(v,'user');$('message').value='';setTimeout(()=>reply(v),250)}
-$('form').addEventListener('submit',e=>{e.preventDefault();handle($('message').value)});
-function setupRecognition(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){mic.textContent='🎙 Voice unavailable';mic.disabled=true;hint.textContent='Speech recognition is not supported in this browser. Use the text box below, or try Chrome on desktop.';return null;}const r=new SR();r.lang='en-IN';r.interimResults=false;r.continuous=false;r.onstart=()=>{listening=true;statusEl.textContent='Listening…';hint.textContent='Go ahead — I’m listening.';orb.className='orb listening';mic.textContent='Listening…'};r.onresult=e=>handle(e.results[0][0].transcript);r.onerror=e=>{statusEl.textContent='Microphone unavailable';hint.textContent='Check browser microphone permission, then try again.'};r.onend=()=>{listening=false;statusEl.textContent='Ready to talk';orb.className='orb';mic.textContent='🎙 Start speaking'};return r;}
-recognition=setupRecognition();mic.addEventListener('click',()=>{if(!recognition)return;if(listening)recognition.stop();else{try{recognition.start()}catch(e){}}});$('stop').addEventListener('click',()=>{if(recognition&&listening)recognition.stop();if('speechSynthesis'in window)speechSynthesis.cancel();statusEl.textContent='Conversation ended';hint.textContent='You can start a new conversation anytime.';orb.className='orb'});
+// Optional: paste a restricted key here. Otherwise use the key box on the page.
+const GEMINI_API_KEY = ""; // paste your key between the quotes
+
+const $ = id => document.getElementById(id);
+const chat = $('chat'), mic = $('mic'), statusEl = $('status'), hint = $('hint'), orb = $('orb');
+
+const FIELDS = [
+  ['name','Name'],['phone','Phone'],['city','City'],['propertyType','Property type'],
+  ['ownership','Owns property?'],['monthlyBill','Monthly bill'],['siteVisit','Site visit'],['preferredTime','Preferred time']
+];
+let lead = {}, history = [], lang = 'en', recognition = null, listening = false, live = false, busy = false;
+
+const GREETING = {
+  en: "Hello! I'm the SolarAI assistant. I can help you understand solar options and arrange a site visit. What would you like to know?",
+  hi: "नमस्ते! मैं SolarAI असिस्टेंट हूँ। मैं आपको सोलर के विकल्प समझा सकता हूँ और साइट विज़िट तय करवा सकता हूँ। आप क्या जानना चाहेंगे?"
+};
+
+function systemPrompt(){
+  return `You are the SolarAI sales assistant for a solar installation company in India. Be warm, concise (1-3 short sentences, spoken style) and ask only ONE question at a time.
+Goals: (1) answer solar questions (savings, rooftop systems, net metering, subsidies like PM Surya Ghar, maintenance, payback) honestly and in general terms; never promise exact prices, savings or subsidy amounts, say a consultant confirms them; (2) qualify the lead by gradually collecting: name, phone, city, propertyType (home/business/housing society), ownership (owner or authorised), monthlyBill (INR), siteVisit (yes/no), preferredTime; (3) when interested, offer a free site visit.
+Reply in ${lang === 'hi' ? 'Hindi (Devanagari script)' : 'English'} unless the user clearly writes in another language, then match them. Stay on topic: solar and the consultation.
+Known lead data so far: ${JSON.stringify(lead)}.
+Return ONLY JSON: {"reply":"<what you say>","lead":{"name":"","phone":"","city":"","propertyType":"","ownership":"","monthlyBill":"","siteVisit":"","preferredTime":""}}. In "lead" include only fields the user newly gave or corrected; leave others as "". Phone as digits only.`;
+}
+
+function add(text, who){
+  const d = document.createElement('div');
+  d.className = 'bubble ' + who; d.textContent = text;
+  chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+}
+function setStatus(s, h, cls){ statusEl.textContent = s; if(h) hint.textContent = h; orb.className = 'orb ' + (cls||''); }
+
+function renderLead(){
+  $('leads').innerHTML = '';
+  FIELDS.forEach(([k,label]) => {
+    const v = lead[k], el = document.createElement('div');
+    el.className = 'lead' + (v ? ' done' : '');
+    el.innerHTML = '<small></small><b></b>';
+    el.firstChild.textContent = label;
+    el.lastChild.textContent = v || 'Not yet shared';
+    if(!v) el.lastChild.className = 'empty';
+    $('leads').appendChild(el);
+  });
+}
+
+function pickVoice(){
+  const code = lang === 'hi' ? 'hi-IN' : 'en-IN';
+  const vs = speechSynthesis.getVoices();
+  return vs.find(v => v.lang === code) || vs.find(v => v.lang.startsWith(lang));
+}
+function speak(text, done){
+  if(!('speechSynthesis' in window)){ done && done(); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+  const v = pickVoice(); if(v) u.voice = v;
+  u.onstart = () => setStatus('Speaking…', null, 'speaking');
+  const finish = () => { setStatus('Ready to talk', null, ''); done && done(); };
+  u.onend = finish; u.onerror = finish;
+  speechSynthesis.speak(u);
+}
+
+const MODELS = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-flash-lite-latest"];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function parseModelJson(raw){
+  const clean = (raw || '').replace(/```json|```/g,'').trim();
+  try { const o = JSON.parse(clean); if(o && typeof o === 'object') return o; } catch(e){}
+  const m = clean.match(/"reply"\s*:\s*"((?:[^"\\]|\\.)*)/);
+  if(m){ try { return {reply: JSON.parse('"' + m[1] + '"'), lead:{}}; } catch(e){ return {reply: m[1], lead:{}}; } }
+  return {reply: clean || '…', lead:{}};
+}
+
+async function askGemini(userText){
+  const key = GEMINI_API_KEY || localStorage.getItem('gemini_key') || '';
+  if(!key) throw new Error('NO_KEY');
+  history.push({role:'user', parts:[{text:userText}]});
+  const body = JSON.stringify({
+    systemInstruction:{parts:[{text:systemPrompt()}]},
+    contents: history.slice(-15),
+    generationConfig:{responseMimeType:'application/json', temperature:0.6, maxOutputTokens:4096}
+  });
+  let lastErr = new Error('AI is busy, please try again in a minute.');
+  const skip = new Set();
+  for(let round = 0; round < 2; round++){
+    for(const m of MODELS){
+      if(skip.has(m)) continue;
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 12000);
+      let status = 0;
+      try{
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(key)}`,
+          {method:'POST', headers:{'Content-Type':'application/json'}, body, signal: ctl.signal});
+        status = res.status;
+        if(res.ok){
+          const data = await res.json();
+          const raw = (data.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('');
+          const out = parseModelJson(raw);
+          history.push({role:'model', parts:[{text: out.reply || ''}]});
+          return out;
+        }
+        const e = await res.json().catch(()=>({}));
+        lastErr = new Error((e.error && e.error.message) || ('HTTP ' + res.status));
+      }catch(err){ lastErr = err.name === 'AbortError' ? new Error('AI took too long to respond.') : err; }
+      finally{ clearTimeout(timer); }
+      if([400,401,403].includes(status)){ history.pop(); throw lastErr; }
+      if(status === 404) skip.add(m);
+    }
+    await sleep(1500);
+  }
+  history.pop();
+  throw lastErr;
+}
+
+async function handle(text){
+  const value = text.trim();
+  if(!value || busy) return;
+  busy = true; add(value,'user'); $('message').value = '';
+  setStatus('Thinking…', null, 'thinking');
+  try{
+    const out = await askGemini(value);
+    const nl = out.lead || {};
+    FIELDS.forEach(([k]) => { if(typeof nl[k] === 'string' && nl[k].trim()) lead[k] = nl[k].trim(); });
+    renderLead();
+    const reply = out.reply || '…';
+    add(reply,'bot');
+    busy = false;
+    speak(reply, () => { if(live) startListening(); });
+  }catch(err){
+    busy = false;
+    const msg = err.message === 'NO_KEY' ? 'Please paste your Gemini API key above and tap Save key.' : 'AI error: ' + err.message;
+    add(msg,'bot'); setStatus('Ready to talk', msg, '');
+  }
+}
+
+function setupRecognition(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ mic.textContent = 'Voice unavailable'; mic.disabled = true; hint.textContent = 'Speech recognition is not supported here. Use Chrome or Edge, or type your message.'; return null; }
+  const r = new SR(); r.interimResults = false; r.continuous = false;
+  r.onstart = () => { listening = true; setStatus('Listening…','Go ahead, I am listening.','listening'); mic.textContent = '⏹ Stop listening'; };
+  r.onresult = e => handle(e.results[0][0].transcript);
+  r.onerror = e => {
+    listening = false;
+    if(e.error === 'no-speech' && live){ return; }
+    live = false;
+    setStatus('Microphone problem', e.error === 'not-allowed' ? 'Allow microphone access in your browser site settings.' : 'Voice stopped (' + e.error + '). Tap the mic to try again.', '');
+  };
+  r.onend = () => {
+    listening = false; mic.textContent = '🎙 Start speaking';
+    if(live && !busy && !speechSynthesis.speaking) setTimeout(startListening, 300);
+    else if(statusEl.textContent === 'Listening…') setStatus('Ready to talk', null, '');
+  };
+  return r;
+}
+function startListening(){
+  if(!recognition || listening || busy) return;
+  recognition.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+  try{ recognition.start(); }catch(e){}
+}
+
+mic.addEventListener('click', () => {
+  if(!recognition) return;
+  if(listening){ live = false; recognition.stop(); return; }
+  live = true; startListening();
+});
+$('stop').addEventListener('click', () => {
+  live = false;
+  if(recognition && listening) recognition.stop();
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+  setStatus('Conversation ended','You can start a new conversation anytime.','');
+});
+$('form').addEventListener('submit', e => { e.preventDefault(); live = false; handle($('message').value); });
+
+function setLang(l){
+  lang = l; $('langEn').classList.toggle('on', l==='en'); $('langHi').classList.toggle('on', l==='hi');
+  document.documentElement.lang = l;
+}
+$('langEn').onclick = () => setLang('en');
+$('langHi').onclick = () => setLang('hi');
+
+$('savekey').onclick = () => {
+  const v = $('apikey').value.trim();
+  if(!v) return;
+  localStorage.setItem('gemini_key', v); $('apikey').value = '';
+  $('savekey').textContent = 'Saved ✓'; setTimeout(() => $('savekey').textContent = 'Save key', 1800);
+};
+if(GEMINI_API_KEY) $('keybox').style.display = 'none';
+
+$('download').onclick = () => {
+  const payload = {capturedAt: new Date().toISOString(), language: lang, lead, transcript: history.map(h => ({role:h.role, text:h.parts[0].text}))};
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+  a.download = 'solar-lead-' + Date.now() + '.json'; a.click(); URL.revokeObjectURL(a.href);
+};
+$('reset').onclick = () => {
+  live = false; if('speechSynthesis' in window) speechSynthesis.cancel();
+  lead = {}; history = []; chat.innerHTML = ''; add(GREETING[lang],'bot'); renderLead(); setStatus('Ready to talk','',''); 
+};
+
+if('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
+recognition = setupRecognition();
+add(GREETING.en,'bot'); renderLead();
 </script></body></html>
