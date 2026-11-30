@@ -1,18 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#071b2d"><title>Solar AI | Voice Agent Demo</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#071b2d"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%98%80%3C/text%3E%3C/svg%3E"><title>Solar AI | Voice Agent Demo</title>
 <style>
 :root{--bg:#071b2d;--line:#25465e;--text:#f2f7fb;--muted:#a9bdcc;--cyan:#50d6c5;--lime:#b5ed79}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#123b52 0,transparent 32%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,"Noto Sans Devanagari",sans-serif;color:var(--text);min-height:100vh}.wrap{max-width:1120px;margin:auto;padding:28px 22px 44px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:12px}.brand{display:flex;gap:12px;align-items:center;font-weight:750}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--lime));display:grid;place-items:center;color:#082237;font-size:22px}.tools{display:flex;gap:8px;align-items:center}.pill{border:1px solid #31536a;border-radius:999px;padding:8px 12px;color:#b9d2df;font-size:12px;background:transparent;cursor:pointer}.pill.on{background:var(--cyan);color:#062439;border-color:var(--cyan);font-weight:800}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}.card{background:linear-gradient(145deg,rgba(18,48,70,.96),rgba(12,34,52,.96));border:1px solid var(--line);border-radius:24px;padding:26px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.h1{font-size:clamp(30px,5vw,50px);line-height:1.07;letter-spacing:-1.6px;margin:13px 0}.sub{color:var(--muted);line-height:1.7;max-width:600px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chip{background:#173b53;border:1px solid #28536a;color:#d2e5ed;padding:8px 11px;border-radius:999px;font-size:12px}.note{margin-top:20px;padding:12px 15px;border:1px solid #5c5a35;background:#34321c66;border-radius:13px;color:#e8dfb1;font-size:12px;line-height:1.6}.keybox{margin-top:14px;display:flex;gap:8px}.keybox input{flex:1;min-width:0;background:#091f31;border:1px solid #31536a;border-radius:12px;padding:11px;color:#fff;font-size:12px}.keybox button{background:#173b53;color:#fff;border:1px solid #3b6078;border-radius:12px;padding:0 14px;cursor:pointer}.agent{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;min-height:390px}.orb{width:142px;height:142px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#b7fff0,#42c9c0 45%,#187a91 75%);box-shadow:0 0 0 14px #50d6c51a,0 0 70px #50d6c533;color:#062439;font-size:48px;margin-bottom:24px}.orb.listening{animation:pulse 1.1s infinite}.orb.speaking{animation:pulse .65s infinite}.orb.thinking{animation:pulse 1.8s infinite;opacity:.8}@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 0 25px #50d6c510,0 0 85px #50d6c566}}@media(prefers-reduced-motion:reduce){.orb{animation:none!important}}.status{color:var(--cyan);font-weight:700;margin:0 0 8px}.hint{font-size:13px;color:var(--muted);max-width:290px;line-height:1.5}.mic{margin-top:22px;border:0;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--lime));color:#062439;padding:15px 25px;font-size:15px;font-weight:800;cursor:pointer}.mic:disabled{opacity:.55;cursor:not-allowed}.secondary{margin-top:10px;background:transparent;border:1px solid #3b6078;color:#d9e8ef;border-radius:999px;padding:10px 18px;cursor:pointer}.lower{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}.section-title{font-size:17px;margin:0 0 15px}.chat{height:290px;overflow:auto;display:flex;flex-direction:column;gap:11px;padding-right:4px}.bubble{max-width:88%;padding:12px 14px;border-radius:15px;line-height:1.5;font-size:13px;white-space:pre-wrap}.bot{align-self:flex-start;background:#1a4058;color:#eaf6fa;border-bottom-left-radius:4px}.user{align-self:flex-end;background:#d3f6d0;color:#0b2c34;border-bottom-right-radius:4px}.inputrow{display:flex;gap:8px;margin-top:14px}.inputrow input{min-width:0;flex:1;background:#091f31;border:1px solid #31536a;border-radius:12px;padding:13px;color:#fff;outline:none}.send{background:#50d6c5;color:#062439;border:0;border-radius:12px;padding:0 17px;font-weight:800;cursor:pointer}.leads{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lead{padding:11px 13px;background:#0b2336;border:1px solid #23465d;border-radius:14px;min-width:0}.lead small{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}.lead b{font-size:13px;word-break:break-word}.lead b.empty{color:#5d7a8c;font-weight:500}.lead.done{border-color:var(--cyan)}.actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.actions button{border:1px solid #3b6078;background:transparent;color:#d9e8ef;border-radius:999px;padding:10px 16px;cursor:pointer;font-size:12px}.actions .dl{background:var(--cyan);color:#062439;border-color:var(--cyan);font-weight:800}button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-offset:2px}.foot{text-align:center;color:#718b9d;font-size:11px;margin-top:26px}@media(max-width:780px){.hero,.lower{grid-template-columns:1fr}.card{padding:21px}.agent{min-height:330px}}
-</style></head>
+.tr{margin-top:7px;padding-top:6px;border-top:1px solid #2c556e;font-size:11px;color:#9fc3d4;line-height:1.5}</style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">☀</div><div>SolarAI <span style="color:var(--muted);font-weight:500">/ Sales Assistant</span></div></div>
-<div class="tools"><button class="pill on" id="langEn">English</button><button class="pill" id="langHi">हिंदी</button></div></header>
+<div class="tools"><label class="pill" title="Uses a limited free quota"><input type="checkbox" id="premium"> Premium voice</label><select class="pill" id="voice" title="Agent voice (female / male)" style="background:#071b2d"><option value="Kore">Voice: Kore (F)</option><option value="Aoede">Voice: Aoede (F)</option><option value="Leda">Voice: Leda (F)</option><option value="Puck">Voice: Puck (M)</option><option value="Charon">Voice: Charon (M)</option></select><button class="pill on" id="langEn">English</button><button class="pill" id="langHi">हिंदी</button><button class="pill" id="langUr">اردو</button></div></header>
 
 <section class="hero"><div class="card"><div class="eyebrow">Conversational AI for solar sales</div><h1 class="h1">A more human way to turn leads into meetings.</h1><p class="sub">Talk to the demo agent in English or Hindi. Ask about solar, share your electricity bill, or request a site visit. The agent answers with AI and collects your details as you chat.</p>
 <div class="chips"><span class="chip">Live AI replies</span><span class="chip">English + हिंदी</span><span class="chip">Lead capture</span><span class="chip">Site-visit requests</span></div>
-<div class="keybox" id="keybox"><input id="apikey" type="password" placeholder="Paste Gemini API key (saved in this browser only)" autocomplete="off"><button id="savekey">Save key</button></div>
-<div class="note"><b>Demo only:</b> the API key runs in the browser, so anyone inspecting the page can see it. Use a restricted free key and no real customer data. Move the key to a backend before production.</div></div>
+<div class="note"><b>Demo:</b> this is a prototype running on free AI services, so replies may occasionally be slow. Please do not enter real personal details. For the most natural Hindi and Urdu voice, open it in Microsoft Edge or Google Chrome.</div></div>
 
 <div class="card agent"><div class="orb" id="orb">✦</div><p class="status" id="status">Ready to talk</p><div class="hint" id="hint">Tap the button and speak. The agent keeps listening after each reply until you end the conversation.</div><button class="mic" id="mic">🎙 Start speaking</button><button class="secondary" id="stop">End conversation</button></div></section>
 
@@ -21,11 +20,9 @@
 <div class="card"><h2 class="section-title">Captured lead</h2><div class="leads" id="leads"></div>
 <div class="actions"><button class="dl" id="download">Download lead (JSON)</button><button id="reset">New lead</button></div>
 <p class="sub" style="font-size:12px;margin-top:16px">Try: “How much can solar save me?”, “My bill is ₹4,500 a month”, or “मुझे साइट विज़िट बुक करनी है”.</p></div></section>
-<div class="foot">Concept demonstration · Powered by Gemini · Sample content only</div></main>
+<div class="foot">Concept demonstration · Prototype · Sample content only</div></main>
 
 <script>
-// Optional: paste a restricted key here. Otherwise use the key box on the page.
-const GEMINI_API_KEY = ""; // paste your key between the quotes
 
 const $ = id => document.getElementById(id);
 const chat = $('chat'), mic = $('mic'), statusEl = $('status'), hint = $('hint'), orb = $('orb');
@@ -36,22 +33,37 @@ const FIELDS = [
 ];
 let lead = {}, history = [], lang = 'en', recognition = null, listening = false, live = false, busy = false;
 
-const GREETING = {
-  en: "Hello! I'm the SolarAI assistant. I can help you understand solar options and arrange a site visit. What would you like to know?",
-  hi: "नमस्ते! मैं SolarAI असिस्टेंट हूँ। मैं आपको सोलर के विकल्प समझा सकता हूँ और साइट विज़िट तय करवा सकता हूँ। आप क्या जानना चाहेंगे?"
+const LANGS = {
+  en:{stt:'en-IN', tts:'en-IN', name:'English'},
+  hi:{stt:'hi-IN', tts:'hi-IN', name:'Hindi'},
+  ur:{stt:'ur-IN', tts:'ur-IN', name:'Urdu'}
 };
+const isFemale = () => !/\(M\)/.test((($('voice').selectedOptions || [])[0] || {}).textContent || '');
 
-function systemPrompt(){
-  return `You are the SolarAI sales assistant for a solar installation company in India. Be warm, concise (1-3 short sentences, spoken style) and ask only ONE question at a time.
-Goals: (1) answer solar questions (savings, rooftop systems, net metering, subsidies like PM Surya Ghar, maintenance, payback) honestly and in general terms; never promise exact prices, savings or subsidy amounts, say a consultant confirms them; (2) qualify the lead by gradually collecting: name, phone, city, propertyType (home/business/housing society), ownership (owner or authorised), monthlyBill (INR), siteVisit (yes/no), preferredTime; (3) when interested, offer a free site visit.
-Reply in ${lang === 'hi' ? 'Hindi (Devanagari script)' : 'English'} unless the user clearly writes in another language, then match them. Stay on topic: solar and the consultation.
-Known lead data so far: ${JSON.stringify(lead)}.
-Return ONLY JSON: {"reply":"<what you say>","lead":{"name":"","phone":"","city":"","propertyType":"","ownership":"","monthlyBill":"","siteVisit":"","preferredTime":""}}. In "lead" include only fields the user newly gave or corrected; leave others as "". Phone as digits only.`;
+function greeting(){
+  const f = isFemale();
+  if(lang === 'hi') return 'नमस्ते! मैं सोलर एआई असिस्टेंट हूँ। मैं आपको सोलर के विकल्प समझा ' + (f ? 'सकती' : 'सकता') + ' हूँ और साइट विज़िट तय करवा ' + (f ? 'सकती' : 'सकता') + ' हूँ। आप क्या जानना चाहेंगे?';
+  if(lang === 'ur') return 'السلام علیکم! میں سولر اے آئی اسسٹنٹ ہوں۔ میں آپ کو سولر کے آپشنز سمجھا ' + (f ? 'سکتی' : 'سکتا') + ' ہوں اور سائٹ وزٹ طے کروا ' + (f ? 'سکتی' : 'سکتا') + ' ہوں۔ آپ کیا جاننا چاہیں گے؟';
+  return "Hello! I'm the SolarAI assistant. I can help you understand solar options and arrange a site visit. What would you like to know?";
 }
 
-function add(text, who){
+function systemPrompt(){
+  const fem = isFemale();
+  let langRules = 'Reply in English unless the user clearly writes in another language, then match them.';
+  if(lang === 'hi') langRules = 'Reply ONLY in Hindi. HINDI RULES: use correct standard Hindi spelling (proper matras, nukta and anusvara) and re-check every word before answering; never write Hindi in Roman letters; write natural spoken Hindi like a friendly Indian sales executive on a phone call (everyday Hindustani, not heavy Sanskrit); short simple sentences; write EVERY word in Devanagari including English words (सोलर, बिल, साइट विज़िट, मीटर); say amounts in words (for example चार हज़ार पाँच सौ रुपये) and never use the ₹ symbol, digits or emojis. You are a ' + (fem ? 'female agent: say सकती हूँ, करती हूँ' : 'male agent: say सकता हूँ, करता हूँ') + '.';
+  if(lang === 'ur') langRules = 'Reply ONLY in Urdu. URDU RULES: write in Urdu script (right-to-left) with correct standard Urdu spelling and re-check every word before answering; never write Urdu in Roman letters or Devanagari; use natural spoken Urdu like a polite, friendly sales executive on a phone call (everyday words, not heavy Persian); short simple sentences; write English words in Urdu script (سولر، بل، سائٹ وزٹ، میٹر); say amounts in words and never use the ₹ symbol, digits or emojis; use Urdu punctuation (۔ ؟). You are a ' + (fem ? 'female agent: say سکتی ہوں، کرتی ہوں' : 'male agent: say سکتا ہوں، کرتا ہوں') + '.';
+  return `You are the SolarAI sales assistant for a solar installation company in India. Be warm, concise (1-3 short sentences, spoken style) and ask only ONE question at a time.
+Goals: (1) answer solar questions (savings, rooftop systems, net metering, subsidies like PM Surya Ghar, maintenance, payback) honestly and in general terms; never promise exact prices, savings or subsidy amounts, say a consultant confirms them; (2) qualify the lead by gradually collecting: name, phone, city, propertyType (home/business/housing society), ownership (owner or authorised), monthlyBill (INR), siteVisit (yes/no), preferredTime; (3) when interested, offer a free site visit.
+${langRules} Stay on topic: solar and the consultation.
+The user's text may come from speech recognition and contain misspellings or wrong words; infer the meaning from context.
+Known lead data so far: ${JSON.stringify(lead)}.
+Return ONLY JSON: {"reply":"<what you say>","en":"<English translation of the reply, or empty string if the reply is already English>","lead":{"name":"","phone":"","city":"","propertyType":"","ownership":"","monthlyBill":"","siteVisit":"","preferredTime":""}}. In "lead" include only fields the user newly gave or corrected, written in English letters/digits (city and name may stay as spoken); leave others as "". Phone as digits only.`;
+}
+
+function add(text, who, sub){
   const d = document.createElement('div');
-  d.className = 'bubble ' + who; d.textContent = text;
+  d.className = 'bubble ' + who; d.dir = 'auto'; d.textContent = text;
+  if(sub){ const t = document.createElement('div'); t.className = 'tr'; t.dir = 'ltr'; t.textContent = sub; d.appendChild(t); }
   chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
 }
 function setStatus(s, h, cls){ statusEl.textContent = s; if(h) hint.textContent = h; orb.className = 'orb ' + (cls||''); }
@@ -70,24 +82,74 @@ function renderLead(){
 }
 
 function pickVoice(){
-  const code = lang === 'hi' ? 'hi-IN' : 'en-IN';
-  const vs = speechSynthesis.getVoices();
-  return vs.find(v => v.lang === code) || vs.find(v => v.lang.startsWith(lang));
+  const norm = v => v.lang.replace('_','-');
+  const vs = speechSynthesis.getVoices().filter(v => norm(v).toLowerCase().startsWith(lang));
+  const fem = isFemale();
+  const F = /swara|heera|kalpana|neerja|uzma|gul\b|zira|female/i, M = /madhur|hemant|prabhat|asad|salman|\bmale\b/i;
+  const score = v => (/natural|online/i.test(v.name)?4:0) + (/google/i.test(v.name)?3:0) + ((fem?F:M).test(v.name)?2:0) + (norm(v) === LANGS[lang].tts ? 1 : 0);
+  return vs.sort((a,b) => score(b) - score(a))[0];
 }
-function speak(text, done){
+const cleanForSpeech = t => (t || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,'').replace(/[*_#`~]/g,'').replace(/\s+/g,' ').trim();
+function speakBrowser(text, done){
   if(!('speechSynthesis' in window)){ done && done(); return; }
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
-  const v = pickVoice(); if(v) u.voice = v;
+  const u = new SpeechSynthesisUtterance(cleanForSpeech(text)); u.rate = 0.95;
+  u.lang = LANGS[lang].tts;
+  const v = pickVoice(); if(v) u.voice = v; else if(lang !== 'en') hint.textContent = 'No ' + LANGS[lang].name + ' voice found on this device. Try Microsoft Edge (Windows) or Chrome (Android), or turn on Premium voice.';
   u.onstart = () => setStatus('Speaking…', null, 'speaking');
   const finish = () => { setStatus('Ready to talk', null, ''); done && done(); };
   u.onend = finish; u.onerror = finish;
   speechSynthesis.speak(u);
 }
 
-const MODELS = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-flash-lite-latest"];
-const sleep = ms => new Promise(r => setTimeout(r, ms));
+let ttsCooldownUntil = 0, speakId = 0, audioCtx = null, currentSrc = null, ttsModels = null;
+function ensureAudio(){
+  try{ if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if(audioCtx.state === 'suspended') audioCtx.resume(); }catch(e){}
+}
+function stopAudio(){
+  speakId++;
+  try{ currentSrc && currentSrc.stop(); }catch(e){}
+  currentSrc = null;
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+}
+function playPcm(inline){
+  return new Promise(resolve => {
+    const rate = +((inline.mimeType || '').match(/rate=(\d+)/) || [])[1] || 24000;
+    const bin = atob(inline.data), n = bin.length >> 1;
+    const buf = audioCtx.createBuffer(1, n, rate), ch = buf.getChannelData(0);
+    for(let i = 0; i < n; i++){ let v = bin.charCodeAt(2*i) | (bin.charCodeAt(2*i+1) << 8); if(v >= 32768) v -= 65536; ch[i] = v / 32768; }
+    const src = audioCtx.createBufferSource(); src.buffer = buf; src.connect(audioCtx.destination);
+    currentSrc = src; src.onended = () => { if(currentSrc === src) currentSrc = null; resolve(); };
+    setStatus('Speaking…', null, 'speaking'); src.start();
+  });
+}
+async function speakGemini(text, id){
+  if(Date.now() < ttsCooldownUntil) return false;
+  ensureAudio(); if(!audioCtx) return false;
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 25000);
+  try{
+    const res = await fetch('/api/tts', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({text: cleanForSpeech(text), voice: $('voice').value, lang}), signal: ctl.signal});
+    if(res.status === 429){ ttsCooldownUntil = Date.now() + 60000; return false; }
+    if(!res.ok) return false;
+    const d = await res.json();
+    if(!d.data) return false;
+    if(id !== speakId) return true;
+    await playPcm(d);
+    return true;
+  }catch(e){ return false; }
+  finally{ clearTimeout(t); }
+}
+async function speak(text, done){
+  const id = ++speakId;
+  if(lang !== 'en' && $('premium').checked){
+    setStatus('Thinking…', null, 'thinking');
+    const ok = await speakGemini(text, id);
+    if(id !== speakId) return;
+    if(ok){ setStatus('Ready to talk', null, ''); done && done(); return; }
+    hint.textContent = 'Premium voice is busy right now, using the browser voice instead.';
+  }
+  speakBrowser(text, done);
+}
 
 function parseModelJson(raw){
   const clean = (raw || '').replace(/```json|```/g,'').trim();
@@ -97,45 +159,20 @@ function parseModelJson(raw){
   return {reply: clean || '…', lead:{}};
 }
 
-async function askGemini(userText){
-  const key = GEMINI_API_KEY || localStorage.getItem('gemini_key') || '';
-  if(!key) throw new Error('NO_KEY');
+async function askAI(userText){
   history.push({role:'user', parts:[{text:userText}]});
-  const body = JSON.stringify({
-    systemInstruction:{parts:[{text:systemPrompt()}]},
-    contents: history.slice(-15),
-    generationConfig:{responseMimeType:'application/json', temperature:0.6, maxOutputTokens:4096}
-  });
-  let lastErr = new Error('AI is busy, please try again in a minute.');
-  const skip = new Set();
-  for(let round = 0; round < 2; round++){
-    for(const m of MODELS){
-      if(skip.has(m)) continue;
-      const ctl = new AbortController();
-      const timer = setTimeout(() => ctl.abort(), 12000);
-      let status = 0;
-      try{
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(key)}`,
-          {method:'POST', headers:{'Content-Type':'application/json'}, body, signal: ctl.signal});
-        status = res.status;
-        if(res.ok){
-          const data = await res.json();
-          const raw = (data.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('');
-          const out = parseModelJson(raw);
-          history.push({role:'model', parts:[{text: out.reply || ''}]});
-          return out;
-        }
-        const e = await res.json().catch(()=>({}));
-        lastErr = new Error((e.error && e.error.message) || ('HTTP ' + res.status));
-      }catch(err){ lastErr = err.name === 'AbortError' ? new Error('AI took too long to respond.') : err; }
-      finally{ clearTimeout(timer); }
-      if([400,401,403].includes(status)){ history.pop(); throw lastErr; }
-      if(status === 404) skip.add(m);
-    }
-    await sleep(1500);
-  }
-  history.pop();
-  throw lastErr;
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 45000);
+  try{
+    const res = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({system: systemPrompt(), history: history.slice(-15), lang}), signal: ctl.signal});
+    const d = await res.json().catch(() => ({}));
+    if(!res.ok) throw new Error(d.error || ('Server error ' + res.status));
+    const out = parseModelJson(d.text);
+    history.push({role:'model', parts:[{text: out.reply || ''}]});
+    return out;
+  }catch(err){
+    history.pop();
+    throw err.name === 'AbortError' ? new Error('AI took too long to respond. Please try again.') : err;
+  }finally{ clearTimeout(t); }
 }
 
 async function handle(text){
@@ -144,17 +181,17 @@ async function handle(text){
   busy = true; add(value,'user'); $('message').value = '';
   setStatus('Thinking…', null, 'thinking');
   try{
-    const out = await askGemini(value);
+    const out = await askAI(value);
     const nl = out.lead || {};
     FIELDS.forEach(([k]) => { if(typeof nl[k] === 'string' && nl[k].trim()) lead[k] = nl[k].trim(); });
     renderLead();
     const reply = out.reply || '…';
-    add(reply,'bot');
+    add(reply,'bot', lang !== 'en' ? out.en : '');
     busy = false;
     speak(reply, () => { if(live) startListening(); });
   }catch(err){
     busy = false;
-    const msg = err.message === 'NO_KEY' ? 'Please paste your Gemini API key above and tap Save key.' : 'AI error: ' + err.message;
+    const msg = err.message === 'Failed to fetch' ? 'Cannot reach the server. If you opened this file locally, run it with Vercel (vercel dev) or use the deployed link.' : err.message;
     add(msg,'bot'); setStatus('Ready to talk', msg, '');
   }
 }
@@ -180,11 +217,12 @@ function setupRecognition(){
 }
 function startListening(){
   if(!recognition || listening || busy) return;
-  recognition.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+  recognition.lang = LANGS[lang].stt;
   try{ recognition.start(); }catch(e){}
 }
 
 mic.addEventListener('click', () => {
+  ensureAudio();
   if(!recognition) return;
   if(listening){ live = false; recognition.stop(); return; }
   live = true; startListening();
@@ -192,25 +230,19 @@ mic.addEventListener('click', () => {
 $('stop').addEventListener('click', () => {
   live = false;
   if(recognition && listening) recognition.stop();
-  if('speechSynthesis' in window) speechSynthesis.cancel();
+  stopAudio();
   setStatus('Conversation ended','You can start a new conversation anytime.','');
 });
-$('form').addEventListener('submit', e => { e.preventDefault(); live = false; handle($('message').value); });
+$('form').addEventListener('submit', e => { e.preventDefault(); ensureAudio(); live = false; handle($('message').value); });
 
 function setLang(l){
-  lang = l; $('langEn').classList.toggle('on', l==='en'); $('langHi').classList.toggle('on', l==='hi');
+  lang = l;
+  [['En','en'],['Hi','hi'],['Ur','ur']].forEach(([k,v]) => $('lang' + k).classList.toggle('on', l === v));
   document.documentElement.lang = l;
 }
 $('langEn').onclick = () => setLang('en');
 $('langHi').onclick = () => setLang('hi');
-
-$('savekey').onclick = () => {
-  const v = $('apikey').value.trim();
-  if(!v) return;
-  localStorage.setItem('gemini_key', v); $('apikey').value = '';
-  $('savekey').textContent = 'Saved ✓'; setTimeout(() => $('savekey').textContent = 'Save key', 1800);
-};
-if(GEMINI_API_KEY) $('keybox').style.display = 'none';
+$('langUr').onclick = () => setLang('ur');
 
 $('download').onclick = () => {
   const payload = {capturedAt: new Date().toISOString(), language: lang, lead, transcript: history.map(h => ({role:h.role, text:h.parts[0].text}))};
@@ -219,11 +251,11 @@ $('download').onclick = () => {
   a.download = 'solar-lead-' + Date.now() + '.json'; a.click(); URL.revokeObjectURL(a.href);
 };
 $('reset').onclick = () => {
-  live = false; if('speechSynthesis' in window) speechSynthesis.cancel();
-  lead = {}; history = []; chat.innerHTML = ''; add(GREETING[lang],'bot'); renderLead(); setStatus('Ready to talk','',''); 
+  live = false; stopAudio();
+  lead = {}; history = []; chat.innerHTML = ''; add(greeting(),'bot'); renderLead(); setStatus('Ready to talk','',''); 
 };
 
 if('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
 recognition = setupRecognition();
-add(GREETING.en,'bot'); renderLead();
+add(greeting(),'bot'); renderLead();
 </script></body></html>
